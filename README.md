@@ -98,6 +98,76 @@ It intentionally generates aggressive, noisy, and suspicious behavior that will 
 
 - It is effectively a contained attack simulator for Wazuh environments.
 
+
+
+# mal_simulator.sh  Safe Malware Behavior Simulator  
+A harmless but highly effective malware-behavior simulation script for testing **Wazuh**, **Sysmon**, **AV**, **FIM**, and **SIEM alerting pipelines**.  
+
+This script mimics common malware techniques:
+
+- Dropping EICAR files  
+- Launching suspicious child processes  
+- Simulated command-and-control (C2) beaconing  
+- Fake payload download attempts  
+- Persistence creation (cron + autostart)  
+- File Integrity Monitoring (FIM) triggers  
+- Reconnaissance and exfiltration behavior  
+
+All artifacts are **automatically cleaned up** afterward, leaving the system untouched while still generating rich security alerts.
+
+---
+
+## ✨ Features
+
+### ✔ EICAR Drops
+Writes EICAR test strings into multiple directories to trigger AV/EDR detection.
+
+### ✔ Suspicious Processes
+Spawns child processes that resemble malware reconnaissance and credential access.
+
+### ✔ Fake C2 Traffic
+Sends HTTP requests to benign URLs to mimic beaconing behavior.
+
+### ✔ Fake Payload Downloads
+Uses `wget` to simulate attempts to fetch malicious binaries.
+
+### ✔ Persistence Simulation
+Creates:
+- A cron job  
+- An autostart `.desktop` entry  
+
+Both removed during cleanup.
+
+### ✔ FIM Modification Events
+Edits shell configuration files and creates suspicious temp files to generate File Integrity alerts.
+
+### ✔ Exfiltration Simulation
+Packages a file (hostname) into a tar archive and POSTs it to a fake upload endpoint.
+
+### ✔ Full Cleanup
+Every artifact and persistence mechanism created is removed:
+
+- EICAR test files  
+- Autostart entries  
+- Cron job  
+- Temporary files  
+- Payloads and exfil archives  
+
+---
+
+## 🚀 Usage
+
+Run the script locally on a Linux host:
+
+```bash
+chmod +x malware_simulator.sh
+./malware_simulator.sh
+```
+
+
+
+
+
 ### 🤝 Contributions
 
 Pull requests and ideas for additional event modules are welcome — especially new detection categories, OS-specific behavior, or randomized attack profiles.
