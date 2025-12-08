@@ -56,6 +56,7 @@ Every action generates **authentic logs** the same way a real attacker would, al
 ## 📦 Usage
 
 ```bash
+chmod +x test_wazuh_alerting.sh
 ./test_wazuh_alerting.sh <target-ip>
 ```
 
